@@ -1,0 +1,5 @@
+
+1. In  'C' lanaguage character occupy 1 byte where as in java charcter occupy 2 bytes. Why ?
+=> In Java character occupy 2 bytes becuase of UNICODE (stands for universal code), allowing support for multiple languages, whereas C uses 1 byte for ASCII characters.
+
+2.

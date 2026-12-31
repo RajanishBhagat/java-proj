@@ -1,0 +1,286 @@
+Module 1. Java fundamentals for API automation
+- Variables, data types and operators
+- Conditional statements and loops
+- Methods, parameters and return types
+- Classes and objects
+- Constructors and method overloading
+- OOP concepts: encapsulation, inheritance, polymorphism and abstraction
+- Interfaces and abstract classes
+- Exception handling: try, catch, finally, throw and throws
+- Collections: List, Set, Map and ArrayList
+- Generics and enums
+- Java Streams and lambda expressions
+- String, StringBuilder and common utility methods
+- Reading properties files
+- Working with dates and timestamps
+- Maven or Gradle basics
+Module 2. HTTP and REST API fundamentals
+- What is an API?
+- What is a REST API?
+- REST principles and statelessness
+- Client-server architecture
+- HTTP request and response structure
+- HTTP methods: GET, POST, PUT, PATCH and DELETE
+- HTTP status codes: 2xx, 3xx, 4xx and 5xx
+- Request headers and response headers
+- Path parameters and query parameters
+- Request body and response body
+- JSON and XML
+- JSON objects, arrays, nested objects and data types
+- Authentication versus authorization
+- Cookies, sessions and tokens
+- Idempotency and safe HTTP methods
+- Synchronous versus asynchronous APIs
+Practice: Analyze an API request and response in Postman before automating the same request in Java.
+Phase 2: Rest Assured fundamentals
+Goal: Write API tests independently.
+Module 3. Rest Assured setup
+- What is Rest Assured?
+- Rest Assured architecture and capabilities
+- Setting up a Java project in IntelliJ
+- Adding Rest Assured dependencies
+- Integrating TestNG or JUnit
+- Understanding static imports
+- Understanding given(), when() and then()
+- Setting the base URI and base path
+- Understanding request specifications and response objects
+Module 4. HTTP request methods
+- Automating GET requests
+- Automating POST requests
+- Automating PUT requests
+- Automating PATCH requests
+- Automating DELETE requests
+- Sending JSON request bodies
+- Setting request content types
+- Setting accepted response formats
+- Passing path parameters
+- Passing query parameters
+- Sending one or multiple headers
+- Sending cookies and form parameters
+- Sending multipart requests and uploading files
+Module 5. Response validation and assertions
+- Validating HTTP status codes
+- Validating response body fields
+- Validating response headers
+- Extracting the response body
+- Using Hamcrest matchers
+- Validating strings, numbers and Boolean values
+- Validating null and non-null fields
+- Validating arrays and collections
+- Validating response time
+- Validating error messages
+- Logging requests and responses
+- Logging only when assertions fail
+Practice project: Automate 10–15 basic CRUD API scenarios, including positive and negative tests.
+Phase 3: Intermediate Rest Assured
+Goal: Handle complex request bodies, dynamic data and reusable test logic.
+Module 6. JSONPath and response extraction
+- Understanding JSONPath syntax
+- Extracting simple response fields
+- Extracting nested JSON fields
+- Extracting values from arrays
+- Filtering JSON arrays
+- Finding values based on conditions
+- Extracting multiple values into Java collections
+- Using Response and JsonPath
+- Comparing actual and expected responses
+- Handling optional or missing response fields
+Module 7. Serialization and deserialization
+- What is serialization?
+- What is deserialization?
+- Creating Java POJOs
+- Mapping JSON fields to Java fields
+- Using Jackson or Gson
+- Serializing POJOs into request bodies
+- Deserializing responses into POJOs
+- Handling nested POJOs
+- Handling lists of POJOs
+- Handling naming differences with JSON annotations
+- Using Java objects instead of hardcoded JSON strings
+Module 8. Dynamic test data and API chaining
+- Generating dynamic request data
+- Using timestamps, random numbers and UUIDs
+- Reading test data from JSON and CSV files
+- Reading data from properties files
+- Creating reusable test-data utilities
+- Extracting IDs from responses
+- Passing extracted IDs to subsequent APIs
+- Chaining create, retrieve, update and delete operations
+- Managing test-data dependencies
+- Cleaning up test data after execution
+- Avoiding hardcoded IDs and environment-specific values
+Module 9. Authentication and authorization
+- Basic Authentication
+- Digest Authentication
+- Bearer token authentication
+- API keys
+- OAuth 2.0 concepts and grant flows
+- Obtaining access tokens from authentication APIs
+- Refresh tokens and token expiration
+- Reusing authentication across test cases
+- Role-based access control
+- Testing 401 and 403 scenarios
+- Secure management of secrets and credentials
+- Client certificates and mutual TLS basics
+Practice project: Automate a user-management flow that creates a user, retrieves the generated ID, updates the user, verifies the update and deletes the user.
+Phase 4: Advanced Rest Assured
+Goal: Build robust automation for production-style APIs.
+Module 10. Specifications and reusable components
+- RequestSpecification
+- ResponseSpecification
+- RequestSpecBuilder
+- ResponseSpecBuilder
+- Common base URI and base path configuration
+- Reusable headers and authentication
+- Common request and response assertions
+- API client and service classes
+- Reusable utility methods
+- Environment-specific configurations
+- Avoiding duplication in test classes
+Module 11. Advanced validation
+- JSON Schema validation
+- XML response validation
+- XMLPath
+- Deep comparison of JSON responses
+- Validating arrays and nested objects
+- Validating business rules
+- Validating error response structures
+- Boundary-value testing
+- Data type and field-presence validation
+- Pagination, filtering and sorting
+- API contract validation
+- Backward compatibility and version testing
+Module 12. Negative and security testing
+- Missing required fields
+- Invalid data types
+- Invalid IDs and malformed requests
+- Expired or invalid tokens
+- Unauthorized resource access
+- Invalid HTTP methods
+- Duplicate resource creation
+- SQL injection and input-validation test cases
+- Rate limiting and HTTP 429 responses
+- Sensitive data exposure checks
+- Security headers
+- Idempotency-key testing
+- Safe handling of secrets in logs
+Module 13. Asynchronous and distributed APIs
+- Polling for eventual consistency
+- Handling asynchronous operations
+- Validating job IDs and operation statuses
+- Retry strategies and backoff
+- Timeouts and connection failures
+- Circuit-breaker concepts
+- Testing dependent services
+- Mocking and stubbing downstream services
+- Correlation IDs and distributed tracing
+- Diagnosing intermittent API failures
+Practice project: Automate a payment workflow with authentication, payment creation, confirmation, status verification, negative scenarios and duplicate-payment protection.
+Phase 5: Framework development and CI/CD
+Goal: Develop a maintainable, reusable API automation framework.
+Module 14. TestNG or JUnit integration
+- Test annotations and lifecycle methods
+- Assertions and test failures
+- Data providers and parameterized tests
+- Test groups and tags
+- Setup and teardown
+- Dependencies between tests
+- Retry analyzers and rerun strategies
+- Parallel execution
+- Thread safety and isolated test data
+- Test suites and execution configuration
+Module 15. Framework architecture
+- Designing a layered automation framework
+- Test classes and API service classes
+- Request and response specifications
+- POJOs and model classes
+- Configuration and environment management
+- Test-data management
+- Authentication utilities
+- Logging and reporting
+- Exception handling
+- Common assertion utilities
+- Separation of test logic and business logic
+- Reusable test setup and teardown
+- Code review, naming conventions and maintainability
+Example project structure:
+rest-assured-framework/
+├── build.gradle
+├── src/test/java/
+│   ├── tests/
+│   │   ├── UserTests.java
+│   │   └── PaymentTests.java
+│   ├── clients/
+│   │   ├── UserClient.java
+│   │   └── PaymentClient.java
+│   ├── models/
+│   ├── specifications/
+│   ├── utilities/
+│   └── providers/
+└── src/test/resources/
+    ├── config.properties
+    ├── testdata/
+    └── schemas/
+
+
+Module 16. Cucumber BDD integration
+- BDD fundamentals
+- Feature files and Gherkin syntax
+- Step definitions
+- Hooks and tags
+- Scenario Outline and Examples
+- Sharing scenario-specific state
+- Integrating Cucumber with Rest Assured
+- Managing reusable API steps
+- Generating Cucumber reports
+- Avoiding overly generic step definitions
+Module 17. Reporting and debugging
+- Request and response logging
+- Failure-only logging
+- Log masking for sensitive data
+- Test execution reports
+- Allure or Extent Reports
+- Screenshots are usually not relevant to API-only tests; capture request/response diagnostics instead
+- Debugging failed assertions
+- Capturing correlation IDs
+- Investigating server and downstream errors
+- Tracking flaky tests and failure trends
+Module 18. CI/CD and Git
+- Git fundamentals and branching
+- Maven/Gradle test execution
+- Jenkins integration
+- GitLab CI/CD integration
+- Pipeline stages and test environments
+- Environment variables and secrets
+- Smoke tests on deployment
+- Regression tests on schedule
+- Parallel test execution
+- Publishing test reports and artifacts
+- Exit codes and pipeline failure conditions
+- Test selection by tags and groups
+Module 19. Performance and reliability awareness
+- Difference between functional API testing and load testing
+- Basic response-time assertions
+- Connection and read timeouts
+- Concurrent execution versus load generation
+- Rate limits and server capacity
+- Identifying bottlenecks using logs and traces
+- Using JMeter or Taurus for load testing
+- Understanding percentiles, throughput and error rates
+- Why a single Rest Assured timing assertion is not a substitute for load testing
+22. Final readiness checklist
+Before considering yourself interview-ready, verify that you can:
+- [ ] Write GET, POST, PUT, PATCH and DELETE tests independently.
+- [ ] Validate response bodies, headers and status codes.
+- [ ] Extract dynamic values and chain APIs.
+- [ ] Use POJOs for serialization and deserialization.
+- [ ] Implement token-based authentication.
+- [ ] Use request and response specifications.
+- [ ] Write data-driven and negative tests.
+- [ ] Validate JSON schemas and business rules.
+- [ ] Design a reusable TestNG/JUnit framework.
+- [ ] Run tests in parallel without data conflicts.
+- [ ] Generate reports and debug failures.
+- [ ] Execute tests in a CI/CD pipeline.
+- [ ] Explain the difference between API functional testing and performance testing.
+Recommended learning order: Java fundamentals → HTTP/REST concepts → Rest Assured basics → JSONPath and POJOs → authentication and chaining → advanced validation → framework design → CI/CD → hands-on project.

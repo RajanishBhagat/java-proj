@@ -1,0 +1,148 @@
+- A Map is a java.collection that stores data in key-value pairs.
+  Think of it like a dictionary:
+          Key        Value
+           ↓           ↓
+          "Name"  →  "Raj"
+          "Age"   →  30
+          "City"  →  "Delhi"
+
+- Duplicate keys
+   A Map does not allow duplicate keys.
+      user.put("Name", "Raj");
+      user.put("Name", "Amit");
+
+   The key must be unique, but values can be duplicated.
+   in above case, will not give the error it will work like
+    first name key will store Raj value but in last name key will be overridden with Amit.
+
+- Can Map have duplicate values?
+  Yes, We can have duplicate values but key should be uniq.
+
+
+- Important Map implementations
+                              Map
+                               |
+                    ┌──────────┼──────────┐
+                    ↓          ↓          ↓
+                HashMap    LinkedHashMap  TreeMap
+                    |          |           |
+                No order    Insertion     Sorted
+                            order         by key
+
+ | Map             | Duplicate Keys | Ordering            |
+ | --------------- | -------------- | ------------------- |
+ | `HashMap`       | ❌ No           | No guaranteed order |
+ | `LinkedHashMap` | ❌ No           | Insertion order     |
+ | `TreeMap`       | ❌ No           | Sorted by key       |
+
+- Map vs Set vs List
+  | Collection | Duplicate elements | Main concept       |
+  | ---------- | ------------------ | ------------------ |
+  | `List`     | ✅ Yes              | Ordered java.collection |
+  | `Set`      | ❌ No               | Unique elements    |
+  | `Map`      | Keys ❌ / Values ✅  | Key → Value        |
+
+
+
+- Difference between HashMap, LinkedHashMap and TreeMap?
+  | Feature        | HashMap             | LinkedHashMap   | TreeMap      |
+  | -------------- | ------------------- | --------------- | ------------ |
+  | Duplicate keys | ❌                   | ❌               | ❌            |
+  | Ordering       | No guaranteed order | Insertion order | Sorted order |
+  | `null` key     | ✅ One               | ✅ One           | ❌ Normally   |
+  | Performance    | Generally O(1)      | Generally O(1)  | O(log n)     |
+  | Sorting        | ❌                   | ❌               | ✅            |
+
+
+- How does HashMap work internally?
+   map.put("Raj", 30);  //When you execute:
+
+   Conceptually:
+                "Raj"
+                  |
+                  ↓
+             hashCode()
+                  |
+                  ↓
+              Hash value
+                  |
+                  ↓
+              Bucket
+                  |
+                  ↓
+           Key + Value stored
+
+   When you execute: map.get("Raj");
+   Java uses the key's hash information to locate the appropriate bucket and then checks the key to find the corresponding value.
+
+- Can HashMap have a null key?
+  A HashMap allows one null key and multiple null values.
+  Map<String, Integer> map = new HashMap<>();
+  map.put(null, 100);
+  map.put("Raj", null);
+  map.put("Amit", null);
+
+- Can TreeMap have a null key?
+   Generally, ❌ no when using natural ordering.
+
+   TreeMap<String, Integer> map = new TreeMap<>();
+   map.put(null, 100); // problematic
+
+   Because TreeMap needs to compare keys for ordering.
+
+- How do you iterate over a Map?
+  | Method       | Returns           |
+  | ------------ | ----------------- |
+  | `keySet()`   | All keys          |
+  | `values()`   | All values        |
+  | `entrySet()` | Key + Value pairs |
+
+
+- Is HashMap thread-safe?  ❌ No.
+
+  If multiple threads modify the same HashMap concurrently, you need appropriate synchronization/concurrency mechanisms.
+  For concurrent access, one option is:
+  ConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();
+
+  ConcurrentHashMap is designed for concurrent access by multiple threads.
+  ConcurrentHashMap never store null keys or null values.
+  Simple idea :
+                         Map
+                          │
+                  ┌───────┴────────┐
+                  ↓                ↓
+              HashMap       ConcurrentHashMap
+                  │                │
+            Not thread-safe    Thread-safe
+
+  ConcurrentHashMap belongs to java.util.concurrent as HashMap belongs to java.util
+
+
+- What is Hashing in Java?
+
+  Hashing is a technique used to convert a key/object into a hash value (integer) using its hashCode() method from Object class.
+  Hashing helps Java quickly decide where an object should be stored or searched.
+  It is especially important in HashMap and HashSet.
+        map.put("Raj", 30);  //When you execute:
+
+           Conceptually:
+                        "Raj"
+                          |
+                          ↓
+                     hashCode()
+                          |
+                          ↓
+                      Hash value
+                          |
+                          ↓
+                      Bucket
+                          |
+                          ↓
+                   Key + Value stored
+
+           When you execute: map.get("Raj");
+           Java uses the key's hash information to locate the appropriate bucket and then checks the key to find the corresponding value.
+
+-
+
+

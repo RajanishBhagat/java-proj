@@ -1,0 +1,184 @@
+/**
+ * Exception can be defined as an abnormal event that occurs during the program execution and disrupts the normal flow of instruction.
+ * Exception handling is a mechanism in Java used to handle runtime errors/exception gracefully so that the normal flow of the program can continue instead of terminating unexpectedly.
+ *
+ * Exception Hierarchy :
+                                 Object
+                                 |
+                                 Throwable
+                                 |
+                                 |--------------------------------|---------
+                                 |                                |
+                                 Error                          Exception
+                                 |                                |
+                                 |                     ---------------------------------------
+                                 |                     |(compile time)                       |
+                                 |             Checked Exception          RuntimeException(Unchecked Exception)
+                                 |                     |                            |
+                                 |             ----------------             ------------------------
+                                 |             |              |               |          |            |
+                                 |        IOException   SQLException     Arithmetic NullPointer ArrayIndex
+                                 |                                       Exception  Exception  Exception
+                                 |
+                                 |-----------------------------------------------------------------------------
+                                 |              |                |                   |                |
+                                 OutOfMemory   StackOverflow   VirtualMachine   NoClassFound      NoSuchMethod
+                                 Error         Error           Error             Error            Error
+
+
+ * java.lang.Throwable is an abstract class.
+ * Exceptions a superclass of those runtime errors that can be programmatically handled.
+ * Whereas error is the superclass of those runtime error that can not be handled programmatically.
+ *
+ *
+ *
+ * To prevent te abnormal termination of the program execution, We handled the exception by using the following keywords.
+ *
+ *      | Keyword   | Purpose                                     |
+ *      | --------- | ------------------------------------------- |
+ *      | `try`     | Contains code that may cause an exception   |
+ *      | `catch`   | Handles the exception                       |
+ *      | `finally` | Executes always (cleanup code)              |
+ *      | `throw`   | Used to manually create an exception        |
+ *      | `throws`  | Declares exceptions that a method can throw |
+ *
+ *
+ * try block : try block enclose statement that might rise an exception that's why try block is known as guarded section.
+ * catch block : exception is always handled by the catch block that's why catch block is known as exception handler.
+ *               catch is conditional catch and only gets executed when the exception is raised, otherwise catch block is not executed.
+ *
+ * finally : The finally block is always executed, regardless of whether an exception occurs in the try block or not, also it executes whether the catch block is triggered or skipped.
+ *             Closing database connections
+ *             Closing files
+ *             Resource cleanup
+ *
+ * throw :  throw keyword is basically, used to explicitly exception throwing. it means with the help of throw keyword we forcefully raise an exception and send the control to the nearest catch for handling.
+ *           throw<Exception obj>
+ *        -  We always use the object or object reference after throw keyword, it means we never use class name directly after the throw keyword.
+ *.       -  Uses :
+ *               - forcefully raised and exception(Used to create custom exception(user defined exception))
+ *               - Used to customize the message at runtime error.
+ *
+ *
+ * throws : Throws keyword is basically used to declare the exception that can be thrown by the method.
+ *          throws is a keyword in Java used in a method signature to declare that a method may throw one or more exceptions to the caller.
+ *          A method can declare multiple exceptions by separating them with commas using the throws keyword.
+ *            - try-catch is used to handle exceptions within the method,
+ *              while throws is used to declare exceptions and transfer the handling responsibility to the caller(calling method).
+ *
+ * Difference between throw vs throws :
+ *
+ * | Feature     | `throw`                        | `throws`                        |
+ * | ----------- | ------------------------------ | ------------------------------- |
+ * | Purpose     | Actually throws an exception   | Declares possible exceptions    |
+ * | Location    | Inside method body             | Method signature                |
+ * | Followed by | Exception object               | Exception class name            |
+ * | Number      | Throws one exception at a time | Can declare multiple exceptions |
+ * | Example     | `throw new Exception()`        | `throws IOException`            |
+ *
+ * 1. Checked Exception
+ *      - Checked exceptions are those exception which are forced by the compiler, either to be properly caught or declare to be thrown,
+ *        otherwise it would give the compile time error, the classes that inherit the throwable class except runtime exception and error are known as checked exception.
+ *        Checked at compile time by the Java compiler.
+ *.       The programmer must handle or declare ( handle them using try-catch or declare them using throws.)
+ *        Mostly occur due to external conditions (file, database, network, etc.).
+ *
+ * 2. Unchecked Exception
+ *     - Unchecked exceptions are those exception which are not forced by the compiler, neither to be properly caught nor not  to be thrown.
+ *.      otherwise it would give the compile time error, the classes that inherit the throwable class except runtime exception and error are known as checked exception.
+ *     - Checked at runtime, not compile time.
+ *     - Not mandatory to handle (Compiler does not force you to handle them)
+ *     - Usually caused by programming mistakes.
+ *
+ * Why we have multiple catch statements :
+ *     A single try block can have many catch blocks.
+ *     To handle the different - different types of exception, we used the multiple catch concept.
+ * If we can handle the all types of the exception with the help of the exception class then why we use the multiple catch concept.
+ *  - To perform the different-different task on the basis of the different-different types of the exception, We use multiple catch concept.
+ *  - Each exception and error object represents the disruption of runtime error.
+ *
+ * Some Important facts :
+ *  - try can not be alone, it must have either catch or finally or both.
+ *  - A try can have the multiple catch block.
+ *  - finally block can not be in middle of try and catch
+             try
+              {
+
+              }
+              finally   (not allowed, finally will be followed by catch(if catch block exists))
+              {
+
+              }
+              catch
+              {
+
+              }
+ *
+ *  - We can not write anything in between try and catch.
+              try
+               {
+
+               }
+               System.out.println("We can not write anything in between try and catch.");
+               catch
+               {
+
+               }
+
+ *
+ *  - We can write superclass exception before the  subclass exception, otherwise it will give the compile time error.
+ *
+ * - Nested try and catch block :
+ *         Just like the multiple catch block, we can also have multiple try blocks, these try block may be written independently
+ *         or we can next try catch block with in each other.
+
+         try
+         {
+              // Risky statement
+             try
+             {
+                  // Risky statement
+             }
+             catch(Exception ex)
+             {
+                 // statement
+             }
+         }
+         catch(Exception e)
+         {
+              // statement
+         }
+
+   If there is a problem in the inner try, in this case first, exception  will handle by the inner catch,
+   if the exception is not handled by the inner try in that case exception would be handled by the outer catch whereas outer try exception can only be handled by the outer catch only.
+
+ *
+ * Exception handling with method overriding :
+ * If the superclass method does not declare an exception, in that case subclass overridden method cannot declare the checked exception, but, it can declare the unchecked exception.
+ * If the suprerclass method declare an exception than subclass overridden method can declare the same. subclass exception or no exception, but can not declare  parent exception or new exception.
+ *
+   class parent
+   {
+       public void disp()
+       {
+
+       }
+   }
+   class Child extends Parent
+   {
+     /*
+       public void disp() throws IOException  ( It is checked exception will give the compile time error)
+             {
+
+             }
+     */
+
+      public void disp() throws Arithmatic Exception (It is unchecked Exception, it is Okay, no CTE)
+            {
+
+            }
+   }
+ *
+ *
+ *
+ *

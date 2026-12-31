@@ -1,0 +1,118 @@
+- The Object class is the root (parent) class of all classes in Java. It is present in the java.lang package.
+- Every class in Java directly or indirectly inherits from the Object class.
+- Object class is the superclass of all Java classes and provides common methods that every Java object can use.
+- Hierarchy
+                         Object
+                            |
+                 -----------------------
+                 |          |          |
+               String      Employee    Student
+
+
+- Example:
+   class Employee {
+   }
+
+   class Student extends Employee {
+   }
+
+   Internally, Java treats it as:
+
+   class Employee extends Object {
+   }
+
+   class Student extends Employee {
+   }
+
+- Important Methods of Object Class :
+
+           | Method               | Purpose                                      |
+           | -------------------- | -------------------------------------------- |
+           | `toString()`         | Returns string representation of object      |
+           | `equals(Object obj)` | Compares objects                             |
+           | `hashCode()`         | Returns hash value                           |
+           | `wait()`             | Makes thread wait                            |
+           | `notify()`           | Wakes one waiting thread                     |
+           | `notifyAll()`        | Wakes all waiting threads                    |
+           | `finalize()`         | Called before GC removes object (deprecated) |
+           | `getClass()`         | Returns runtime class information            |
+           | `clone()`            | Creates copy of object                       |
+
+- toString() is the predefined method of the object class. It always returns the referance of the object.
+  In java, every println method always call internally to the toString() method.
+
+   class HardToRead
+   {
+      public static void main(String args [])
+      {
+           HardToRead hts = new HardToRead();
+             System.out.println(HardToRead);
+
+           String str = new String("Learn java slow slow");
+               System.out.println(str);    // str.toString(); internally calls
+
+           public String toString()
+           {
+               return "r u crazy";
+           }
+
+      }
+   }
+
+- equals() : Default implementation compares references
+           String s1 = new String("Java");
+           String s2 = new String("Java");
+           System.out.println(s1.equals(s2));
+
+- hashCode() : Returns integer hash value.
+          Employee e = new Employee();
+          System.out.println(e.hashCode());
+
+          Usually used in:
+                  HashMap
+                  HashSet
+                  Hashtable
+
+- getClass() : Returns runtime class information.
+
+         String s = "Java";
+         System.out.println(s.getClass());                     // Output : class java.lang.String
+
+         System.out.println(s.getClass().getName());          // Output :    java.lang.String
+
+
+-  clone() : Creates a copy of object.
+
+      class Employee implements Cloneable {
+
+          int id = 101;
+
+          public Object clone()
+                  throws CloneNotSupportedException {
+
+              return super.clone();
+          }
+      }
+
+      Usage :
+
+       Employee e1 = new Employee();
+
+       Employee e2 =  (Employee) e1.clone();
+
+- wait(), notify(), notifyAll() :   Used in multithreading.
+         obj.wait();
+         obj.notify();
+         obj.notifyAll();
+
+- finalize() (Deprecated from Java 9.) :  Called before object destruction
+         @Override
+         protected void finalize() {
+             System.out.println("Object removed");
+         }
+
+
+
+
+
+

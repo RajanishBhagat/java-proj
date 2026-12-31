@@ -1,0 +1,52 @@
+- Access specifiers (access modifiers) control the visibility and accessibility of classes, methods, variables, and constructors.
+- Access specifiers defines the scopes for the type and type member.
+  (Type refers to class and object and members refers to the variable and method)
+- There are 4 access specifiers:
+  +---------------------------+------------+--------------+-------------------------------+-------------------+
+  | Access Specifier          | Same Class | Same Package | Subclass (Different Package)  | Different Package |
+  +---------------------------+------------+--------------+-------------------------------+-------------------+
+  | private                   |     ✅     |      ❌      |              ❌               |        ❌         |
+  | default (no modifier)     |     ✅     |      ✅      |              ❌               |        ❌         |
+  | protected                 |     ✅     |      ✅      |              ✅               |        ❌*        |
+  | public                    |     ✅     |      ✅      |              ✅               |        ✅         |
+  +---------------------------+------------+--------------+-------------------------------+-------------------+
+
+  * Note: protected members are accessible in a different package only through inheritance.
+
+- public (Everywhere)
+  Accessible from anywhere in the program
+  public things can be used in complete java world
+
+- private (Only this class)
+  Accessible only within the same class. ( can not be call outside of class)
+  Used to hide data (encapsulation).
+  A private member belongs only to its own class and cannot be accessed or overridden by subclasses.
+  private restricts access to members, not to object
+  Not able to create an object if constructor will be private
+
+-  Default (Same package only)
+   No Access Modifier
+   Accessible only within the same package.
+
+- protected (Package + Child classes)
+  Accessible within the same package.
+  Also, accessible in subclasses outside the package
+  Protected member cannot be accessed through a superclass object in a different package
+  (Outside the package, protected members are available only through inheritance, not through an object of the superclass.)
+
+
+
+- We can only use public and default access specifier before the interface, class, methods and variables,
+  and We can not use private and protected before the type.
+
+- Non Access Specifier : non-access specifiers (non-access modifiers) do not control visibility. Instead,
+                         they define the behavior or characteristics of classes, methods, variables, or blocks.
+                          static
+                          final
+                          abstract
+                          native
+                          synchronous
+
+-
+
+

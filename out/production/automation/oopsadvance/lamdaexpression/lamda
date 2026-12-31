@@ -1,0 +1,132 @@
+Lambda Expression - Lambda Expression is an anonymous function that enable functional programming behaviour
+                    (we can pass the function as argument of method) in java.
+
+Benefits of lambda expression :-
+1. To enable functional programming in java
+2. To make code more reliable, maintainable and consise code
+3. To enable parallel processing
+4. JAR file size reduction
+5. Elimination of shadow variable
+6. Reduces lines of codes
+
+What is Lambda Expression : Lambda Expression is an anonymous function.
+- Not having any name (anonymous)
+- Not having any return type
+- not having any modifiers
+
+Note : Before 1.8 We were saying Java is object oriented programming language but after 1.8 with lambda,
+       Java support also the functional Programming behaviour, because we can pass the function as argument of method.
+
+Steps to make lambda expression : -
+- Remove modifier
+- Remove return type
+- Remove method name
+- Place arrow (before curly braces)
+
+
+public class Main
+{
+  private void sayHello()
+  {
+    System.out.println("Hello..");
+  }
+}
+  //Simple just changing sayHello() method by lambda expression.
+  //Just removed modifier private, removed return type void and removed method name sayHello and it became function to lambda expression
+  // lambda is nothing, it is just only anonymous function.
+
+  ()->{ System.out.println("Hello..");}
+
+  // Other example - 1
+
+           private void add(int a, int b)
+             {
+                 System.out.println(a + b);
+             }
+
+           // change into lambda expression
+               (int a, int b) ->  { System.out.println(a + b); }
+
+  // Other example - 2
+
+              private int getGetStringLength(String str)
+                {
+                    return str.length();
+                }
+               // change into lambda expression
+               (String str) -> { return str.length(); }
+
+               // One more thing you having only one statement you can write like
+               (String str) ->  return str.length();
+
+}
+
+
+Some Rules :
+1. If body has just one statements then we can remove curly braces.
+
+     private int getGetStringLength(String str)
+         {
+             return str.length();
+         }
+
+          // converted to lambda expression
+            (String str) -> { return str.length(); }
+
+          // Convert like this if contain one statements
+           (String str) ->  return str.length();
+
+2. Use type interface, compiler guess the situation or context
+
+      private void add(int a, int b)
+         {
+          System.out.println(a + b);
+         }
+
+         // converted to lambda expression
+
+         (int a, int b) ->  { System.out.println(a + b); }
+
+         // remove type
+
+          (a, b) ->  System.out.println(a + b);
+
+3. No return keyword
+
+     private int getGetStringLength(String str)
+             {
+                 return str.length();
+             }
+
+     // converted to lambda expression
+                 (String str) -> { return str.length(); }
+
+     // remove return type
+         ( str) -> str.length();
+
+
+4. If only one param, remove small brackets
+
+   ( str) -> str.length();
+   => Changes
+     str -> str.length();
+
+      -> If you will see in this above all 4 rules is applied.
+
+------------------------------------------------------------------------------------>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+1. To enable functional programming in java
+Functional Interface =>
+- Interface having exactly single abstract method(SAM)  but can have any number of default and static methods.
+- Before Java1.8, Only public static methods was allowed.
+- Lambda expression introduced in Java 1.8
+ We can invoke lambda expression by using functional interface.
+
+
+
+
+
+
+
+
+
+

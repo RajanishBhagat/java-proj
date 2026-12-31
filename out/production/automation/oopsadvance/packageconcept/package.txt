@@ -1,0 +1,77 @@
+- A package in Java is a java.collection of related classes and interfaces that helps organize code, avoid naming conflicts, and provide access control.
+- package is the keyword with the help of that we can create package.
+- Think of packages like folders in your computer.
+
+- Types of Packages :
+    1. Built-in Packages (Predefined) - Provided by Java.
+        | Package     | Purpose                                   |
+        | ----------- | ----------------------------------------- |
+        | `java.lang` | Core classes (`String`, `Object`, `Math`) |
+        | `java.util` | Collections, Scanner, Date                |
+        | `java.io`   | File handling                             |
+        | `java.sql`  | Database connectivity                     |
+        | `java.time` | Date and Time API                         |
+
+       Example :   import java.util.Scanner;
+                   import java.util.ArrayList;
+
+
+    2. User-Defined Packages
+
+                package dd;
+                public class Demo
+                {
+                   public void sum(int num1, int num2)
+                   {
+                      int result = num1 + num2;
+                     System.out.println("Result => " + result);
+                   }
+
+                }
+
+
+                Compilation   :   javac  -d . Demo.java
+
+
+    - There are three ways to access the package from outside the package.
+           To use the package, We use the import keyword.
+                1. import packagename.*;
+                2. import packagename.classname.*;
+                3. fully qualified name
+
+
+            package otherpack;
+          //  import dd.*;
+              import dd.Demo;
+
+              public class Tester extends Demo
+              {
+                  void honk()
+                  {
+                     System.out.println("Beep-Beep");
+                  }
+                  public static void main(String args[])
+                  {
+                      Tester obj = new Tester();
+                             obj.honk();
+                             obj.sum(10,20);
+
+                      dd.Demo obj2 = new dd.Demo();
+                              obj2.sum(10,20);
+                  }
+              }
+
+
+- When to use fully qualified name : - It is generally used when two package have same class name.
+    Ex:  java.util.Date;
+         jave.sql.Date;
+
+- Subpackage - package inside the package is called subpackage.
+
+-  Access Levels Across Packages :
+      | Modifier    | Same Class | Same Package | Different Package |
+      | ----------- | ---------- | ------------ | ----------------- |
+      | `private`   | ✅          | ❌            | ❌                 |
+      |  Default    | ✅          | ✅            | ❌                 |
+      | `protected` | ✅          | ✅            | ✅ (Inheritance)   |
+      | `public`    | ✅          | ✅            | ✅                 |

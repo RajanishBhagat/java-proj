@@ -1,0 +1,103 @@
+
+- The memory concept in Java mainly involves understanding where classes, objects, methods, variables,
+  and references are stored during program execution.
+
+- JVM Memory Architecture :
+
+    +---------------------------------------------------+
+    |                  JVM MEMORY                       |
+    +---------------------------------------------------+
+
+    +-------------------+
+    |    Method Area    |  <-- Class Metadata and
+    | (Metaspace)       |      Static Variables
+    |                   |      Method Bytecode
+    +-------------------+      Method bytecode and metadata
+
+    +-------------------+
+    |       Heap        |  <-- Objects
+    |                   |      Instance Variables
+    +-------------------+
+
+    +-------------------+
+    |       Stack       |  <-- Method Frames
+    |                   |      Local Variables
+    |                   |      References Variables
+    +-------------------+
+
+   - The Method Area is one of the JVM memory areas used to store class-level information.
+     It is logically separate from Stack and Heap because each memory area has a different purpose.
+     From Java 8 onwards, the Method Area is implemented using Metaspace (before Java 8, it was called PermGen).
+
+
+
+
+- Example Program :
+
+     class Employee {
+
+         int id = 101;
+
+         void display() {
+             String msg = "Hello";
+             System.out.println(msg);
+         }
+     }
+
+     public class Test {
+
+         public static void main(String[] args) {
+
+             Employee emp = new Employee();
+
+             emp.display();
+         }
+     }
+
+- Step-by-Step Memory Creation
+
+Step 1: Class Loading
+        Employee emp = new Employee();
+
+           // When JVM starts
+
+           Method Area
+           --------------------------------
+           Employee.class metadata
+           Test.class metadata
+           display() bytecode
+           main() bytecode
+           --------------------------------
+
+           Class information is loaded only once.
+
+
+Step 2: main() Method Call   // A frame is created in the Stack.
+
+Step 3: Object Creation =>>  Employee emp = new Employee();   // Heap and Stack
+
+        Heap.  (Objects and instance variable created in heap memory)
+        ------------------------
+        Employee Object
+        id = 101
+        ------------------------
+
+        Stack (  referance or local variable, method)
+        ------------------------
+        main()
+        ------------------------
+        emp -----> Employee Object
+        ------------------------
+
+
+      Architecture :
+
+        Stack                         Heap
+
+        main()
+        -------------------           -----------------
+        emp ----------------------->  Employee Object
+                                      id = 101
+                                      -----------------
+
+

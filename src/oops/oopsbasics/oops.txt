@@ -1,0 +1,36 @@
+ - OOPS stands for object-oriented programming standard,It is not a programming language,
+   it's software development methodology.
+ - Java Support OOPS
+ - Every object-oriented programming consits of 2 things
+     1. class
+     2. object
+
+ - Class : A class is a skeleton/blueprint/template for creating an object.
+           A class is basically used for classification
+           A class is the java.collection of Objects
+           A class is the keyword with the help of that we are creating a class.
+           A class is a model for creating an object and does not exist physically but object is a thing exists physically
+
+An object is an entity.
+- It has a state  (instance variable)
+- It has a behavior (instance method)
+- It has a unique identity
+
+
+Example : If a word Car is class then Object is like  Maruti Car, Honda Car, Tata car
+
+=> Entire oops methodology derived from single root concept "Object". An object is thing that really exists in the world.
+  Example :  A person, a table, a ball, a car, a dog
+  What is not an Object ? If something does not exist then it not an object. like our thoughts, imagination, plan, ideas
+
+
+Every  object-oriented programming language has the following features
+1. Inheritance
+2. Polymorphism
+3. Abstraction
+4. Encapsulation
+
+=> Object oriented programming language follow the features of object-oriented programming standard(oops).
+   Example : Smart talk, c++, java
+   Object based programming language follow all the features of oops except inheritance.
+   Example : javascript, vbscript etc

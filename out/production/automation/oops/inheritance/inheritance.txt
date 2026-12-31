@@ -1,0 +1,57 @@
+
+- Inheritance is a mechanism in Java where a child class inherits properties(variables) and behaviour(methods) from a parent class using the extends keyword.
+  It helps achieve code reusability and supports method overriding(creates a parent-child relationship between classes.)
+
+-  * In Java:
+   *         Parent class → Superclass / Base class
+   *         Child class → Subclass / Derived class
+   *
+
+- Types of Inheritance in Java
+   1. Single Inheritance  (One parent → one child)
+               Animal
+                  |
+                  |
+                Dog
+
+     Example :  class Dog extends Animal
+                 {
+
+                 }
+
+   2. Multilevel Inheritance
+
+              Animal
+                 |
+               Dog
+                 |
+               Puppy
+
+    Example :  class Puppy extends Dog (Multiple levels)
+                {
+
+                }
+
+   3. Hierarchical Inheritance. (One parent → multiple children)
+
+               Animal
+               /    \
+             Dog    Cat
+
+    Example :
+
+
+   4. Multiple Inheritance (One class inheriting multiple classes)
+
+            Class A    Class B   ( 2 parent)
+               \         /
+                 Class C         (1 child)
+
+    Note :  ❌ Multiple Inheritance not supported using classes in Java because of ambiguity.
+               But implements 2 interface.
+    Example :   class C implements A, B
+                 {
+
+                 }
+
+

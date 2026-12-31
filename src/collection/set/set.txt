@@ -1,0 +1,20 @@
+
+- A Set is a java.collection in Java that is used to store unique elements.
+- Important Set implementations
+                       Set
+                        |
+             ┌──────────┼──────────┐
+             ↓          ↓          ↓
+         HashSet   LinkedHashSet  TreeSet
+             |          |          |
+         No order   Insertion    Sorted
+                    order        order
+
+
+  | Set             | Duplicate? | Order               |
+  | --------------- | ---------- | ------------------- |
+  | `HashSet`       | ❌ No       | No guaranteed order |
+  | `LinkedHashSet` | ❌ No       | Insertion order     |
+  | `TreeSet`       | ❌ No       | Sorted order        |
+
+-

@@ -1,0 +1,201 @@
+Collection :
+- Collection is the implementation of data structures.
+- In Java, a Collection is a framework that provides classes and interfaces to store, manage, and manipulate groups of objects.
+- It allows developers to perform common operations such as adding, removing, searching, sorting, and iterating over multiple objects dynamically without creating fixed-size data structures
+- Before Collections, Java used arrays to store multiple elements
+
+Difference between Array and ArrayList?
++--------------+---------------------------------
+        Array	                                           ArrayList
+        Fixed size with simmilar datatype	               Dynamic size with any datatype
+        Can store primitives	                           Stores objects
+        Faster	                                           Slightly slower
++--------------+---------------------------------
+
+
+- The Java Collection Framework is available in the java.util package.
+
+- Java Collection Framework Hierarchy
+
+                    Collection (Interface)
+                           |
+           ---------------------------------
+           |               |               |
+          List            Set            Queue
+           |               |               |
+     ArrayList        HashSet        PriorityQueue
+     LinkedList       TreeSet
+     Vector           LinkedHashSet
+
+- Easy way to remember:
+  List → Allows duplicates
+  Set  → No duplicates
+  Map  → Key-Value pairs
+
+- Map is part of the Collection Framework but does not extend Collection
+
+                   Map
+                    |
+        -----------------------------------------------------
+        |           |            |                         |
+     HashMap    TreeMap     LinkedHashMap       ConcurrentHashMap
+
+
+- Main Collection Types
+1. List : -
+        Contains Sequence of elements and elements can be duplicate
+        Allows index-based access
+
+2. Set : -
+        Does not allow duplicates(contains uniq element)
+        No index access
+
+3. Queue : -
+     Follows FIFO (First In First Out)
+
+4. Map : -
+     Stores data in key-value pairs.
+
+- Simple Rule :
+     *      Need fast search/access → ArrayList
+     *      Need frequent add/remove → LinkedList
+     *      Need FIFO processing → LinkedList as Queue
+
+- Methods of Java Collections Interface :
+  +----------------------------+--------------------------------------------------------------------------+
+  | Method                     | Description                                                              |
+  +----------------------------+--------------------------------------------------------------------------+
+  | add(E element)             | Adds a specific element to the Collection                                |
+  | addAll(Collection c)       | Adds all the elements of a specific Collection to the Collection         |
+  | clear()                    | Removes all elements from the Collection                                 |
+  | contains(Object object)    | Returns true if the Collection contains the specified element            |
+  | containsAll(Collection c)  | Returns true if the Collection contains all elements of specified        |
+  |                            | Collection                                                               |
+  | equals(Object object)      | Compares the specified object with the Collection elements for equality  |
+  | hashCode()                 | Returns the hash code value for the Collection                           |
+  | isEmpty()                  | Returns true if the Collection contains no elements                      |
+  | iterator()                 | Returns an iterator over the elements in the Collection                  |
+  | max()                      | Returns the maximum value present in the Collection                      |
+  |                            | Collections.max(java.collection), max method belongs to Collections class.    |
+  | remove(Object object)      | Removes the specified element from the Collection                        |
+  | removeAll(Collection c)    | Removes all elements of the specified Collection from the Collection     |
+  | retainAll(Collection c)    | Preserves only the elements that are present in the specified Collection |
+  | size()                     | Returns the number of elements in the Collection                         |
+  | toArray()                  | Returns an array containing all elements of the Collection               |
+  | toArray(T[] array)         | Returns an array containing all elements using the specified array if    |
+  |                            | it is large enough                                                       |
+  | stream()                   | Returns a sequential stream with the Collection as its source            |
+  | retainAll()                | retainAll() keeps only the elements that are common between two          |
+  |                            | collections and removes the remaining elements.                          |
+  +----------------------------+--------------------------------------------------------------------------+
+
+-  Difference between ArrayList, LinkedList and Vector.
+
+     +-------------------------+------------------+---------------------------+----------------------+
+     | Feature                 | ArrayList        | LinkedList                | Vector               |
+     +-------------------------+------------------+---------------------------+----------------------+
+     | Internal Data Structure | Dynamic Array    | Doubly Linked List        | Dynamic Array        |
+     | Implements              | List             | List + Deque              | List                 |
+     | Insertion Order         | Yes              | Yes                       | Yes                  |
+     | Duplicate Values        | Allowed          | Allowed                   | Allowed              |
+     | Null Values             | Allowed          | Allowed                   | Allowed              |
+     | Thread Safe             | No               | No                        | Yes (Synchronized)   |
+     | Performance             | Fast Searching   | Fast Insertion/Deletion   | Slower               |
+     | Memory Usage            | Less             | More (Stores Links)       | More                 |
+     | Introduced              | Java 1.2         | Java 1.2                  | Java 1.0             |
+     +-------------------------+------------------+---------------------------+----------------------+
+
+-   Methods list of ArrayList, Vector and LinkedList
+    +----------------------------+----------------------+----------------------+----------------------+
+    | Method                     | ArrayList            | Vector               | LinkedList           |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | add(E element)             | Add element          | Add element          | Add element          |
+    | add(int, E)                | Add at index         | Add at index         | Add at index         |
+    | addAll(Collection)         | Add java.collection       | Add java.collection       | Add java.collection       |
+    | get(int index)             | Get element          | Get element          | Get element          |
+    | set(int, E)                | Replace element      | Replace element      | Replace element      |
+    | remove(int)                | Remove by index      | Remove by index      | Remove by index      |
+    | remove(Object)             | Remove element       | Remove element       | Remove element       |
+    | clear()                    | Remove all elements  | Remove all elements  | Remove all elements  |
+    | contains(Object)           | Check element        | Check element        | Check element        |
+    | containsAll(Collection)    | Check java.collection     | Check java.collection     | Check java.collection     |
+    | indexOf(Object)            | Find first index     | Find first index     | Find first index     |
+    | lastIndexOf(Object)        | Find last index      | Find last index      | Find last index      |
+    | size()                     | Return size          | Return size          | Return size          |
+    | isEmpty()                  | Check empty          | Check empty          | Check empty          |
+    | iterator()                 | Iterate elements     | Iterate elements     | Iterate elements     |
+    | listIterator()             | List iterator        | List iterator        | List iterator        |
+    | toArray()                  | Convert to array     | Convert to array     | Convert to array     |
+    | clone()                    | Copy ArrayList       | Copy Vector           | Copy LinkedList      |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | ArrayList Specific Methods                                              |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | trimToSize()               | Reduce capacity      |                      |                      |
+    | ensureCapacity(int)        | Increase capacity    |                      |                      |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | Vector Specific Methods                                                |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | capacity()                 |                      | Get capacity         |                      |
+    | addElement(E)              |                      | Add element          |                      |
+    | elementAt(int)             |                      | Get element index    |                      |
+    | firstElement()             |                      | Get first element    |                      |
+    | lastElement()              |                      | Get last element     |                      |
+    | removeElement(Object)      |                      | Remove element       |                      |
+    | removeAllElements()        |                      | Remove all elements  |                      |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | LinkedList Specific Methods                                              |
+    +----------------------------+----------------------+----------------------+----------------------+
+    | addFirst(E)                |                      |                      | Add first element    |
+    | addLast(E)                 |                      |                      | Add last element     |
+    | getFirst()                 |                      |                      | Get first element    |
+    | getLast()                  |                      |                      | Get last element     |
+    | removeFirst()              |                      |                      | Remove first element |
+    | removeLast()               |                      |                      | Remove last element  |
+    | peek()                     |                      |                      | Get first element    |
+    | poll()                     |                      |                      | Remove first element |
+    | offer(E)                   |                      |                      | Add element          |
+    +----------------------------+----------------------+----------------------+----------------------+
+
+-
+   | Collection      | Prefer When                                            | Real-Time Example                                                    | Why                                                             |
+   | --------------- | ------------------------------------------------------ | -------------------------------------------------------------------- | --------------------------------------------------------------- |
+   | **ArrayList**   | Mostly searching/reading data, less insertion/deletion | User list, Product list, API response list, Reports                  | Fast random access using index (`get(index)`)                   |
+   | **LinkedList**  | Frequent insertion and deletion of elements            | Queue, Browser history, Music playlist, Transaction processing queue | Adding/removing elements is faster because no shifting required |
+   | **Vector**      | Legacy applications or when oopsadvance.thread safety is required  | Old banking applications, legacy multi-threaded systems              | Methods are synchronized, so multiple threads can safely access |
+
+- What is size() and capacity(); ??
+-  Set is a Java Collection interface used to store unique elements. It does not allow duplicates.
+   HashSet provides fast storage, LinkedHashSet maintains insertion order, and TreeSet stores elements in sorted order.
+
+   | Feature      | HashSet    | LinkedHashSet     | TreeSet               |
+   | ------------ | ---------- | ----------------- | --------------------- |
+   | Order        | No order   | Insertion order   | Sorted order          |
+   | Performance  | Fastest    | Medium            | Slower                |
+   | Null allowed | Yes (one)  | Yes (one)         | No                    |
+   | Uses         | Hash table | Linked hash table | Binary Tree structure |
+
+- Map is an interface in Java Collection Framework that stores data in the form of key-value pairs. Each key is unique and is mapped to one value.
+  +-------------------------+------------------+----------------------+------------------+
+  | Feature                 | HashMap          | LinkedHashMap        | TreeMap          |
+  +-------------------------+------------------+----------------------+------------------+
+  | Internal Structure      | Hash Table       | Hash Table + Linked  | Red-Black Tree   |
+  |                         |                  | List                 |                  |
+  +-------------------------+------------------+----------------------+------------------+
+  | Ordering                | No Order         | Insertion Order      | Sorted Order     |
+  +-------------------------+------------------+----------------------+------------------+
+  | Key Sorting             | No               | No                   | Yes              |
+  +-------------------------+------------------+----------------------+------------------+
+  | Performance             | Fastest          | Slightly slower      | Slower            |
+  +-------------------------+------------------+----------------------+------------------+
+  | Null Key                | One null key     | One null key         | Not Allowed      |
+  +-------------------------+------------------+----------------------+------------------+
+  | Null Values             | Allowed          | Allowed              | Allowed          |
+  +-------------------------+------------------+----------------------+------------------+
+  | Duplicate Keys          | Not Allowed      | Not Allowed          | Not Allowed      |
+  +-------------------------+------------------+----------------------+------------------+
+  | Implements              | Map              | Map                  | NavigableMap     |
+  +-------------------------+------------------+----------------------+------------------+
+  | First/Last Key Methods  | No               | No                   | Yes              |
+  +-------------------------+------------------+----------------------+------------------+
+  | Introduced              | Java 1.2         | Java 1.4             | Java 1.2         |
+  +-------------------------+------------------+----------------------+------------------+

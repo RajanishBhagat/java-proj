@@ -1,0 +1,451 @@
+- Difference between program and process.
+    Program is the set of statements,  and execution of the program is known as process.
+
+- Thread : Thread is an independent module of a process, and it is a light wait process.
+           thread is a single sequential flow of control with in a program, and it can be manage independently by the operating system.
+
+- MutiThreading - Simultaneous execution of multiple threads.
+
+- Difference between MultiProcessing and MutliThreading ?
+   In multiprocessing, each process represents an independent application(notepaid, wordpaid, chrome browser)
+   in multithreading, each thread represents independent module(typing, spell check, grammer mistake) of a ms-word application.
+   Incase of multiprocessing each process has its own address space where as incase of mutlithreading all the thread of an application share the common address space.
+
+
+- The first requirement of multithreading is the identification of independent module of an application.
+  This problem is resolved by java.lang.Runnable interface
+
+  java.lang.Runnable :- this interface declare a single method named run which represent java job(work module)
+                         public void run()
+
+                      - To manage threads in java, sun microsysteam(oracle) to manage threads java has provided a class named Thread.
+                         java.lang.Thread
+
+Thread Class :
+
+    Constructor of Thread class :
+         Thread()
+         Thread(String name)
+         Thread(Runnable r)
+         Thread(Runnable r, String name)
+
+    Commonly Used methods of threads :
+
+        | Method            | Purpose                                          |
+        | ----------------- | ------------------------------------------------ |
+        | `start()`         | Starts a new oopsadvance.thread and internally calls `run()` |
+        | `run()`           | Contains the code that oopsadvance.thread executes           |
+        | `sleep()`         | Pauses oopsadvance.thread execution for some time            |
+        | `join()`          | Waits for another oopsadvance.thread to complete             |
+        | `getName()`       | Gets oopsadvance.thread name                                 |
+        | `setName()`       | Sets oopsadvance.thread name                                 |
+        | `getPriority()`   | Gets oopsadvance.thread priority                             |
+        | `setPriority()`   | Sets oopsadvance.thread priority                             |
+        | `currentThread()` | Returns currently running oopsadvance.thread                 |
+        | `isAlive()`       | Checks whether oopsadvance.thread is running                 |
+        | `interrupt()`     | Interrupts a oopsadvance.thread                              |
+
+
+
+- There are 2 types of oopsadvance.thread.
+   1. Daemon Thread -> works on background ( every thread having parent thread and depends on parent thread)
+                    -> Daemon thread is also known as service provider thread(it provide service to other threads).
+   2. User Thread -> works on foreground  ( not depending upon any parent thread)
+
+    User thread is represented by run() method.
+    - We can define user thread by executing thread class and overriding the run() method.
+    - Or, By implementing the Runnable interface and defining(overriding) the run method.
+
+- Program :
+ public class Tester
+ {
+     public static void main(String args[])
+     {
+       System.out.println("Hello World");
+     }
+ }
+
+  while running this program, we trigger java command that time internally three threads are created :
+    1. Thread Scheduler - Thread Scheduler is the one of the daemon thread and is the part of jvm and its work to schedule all threads.
+                          The Scheduler determines which thread need to execute
+    2. Garbage Collector - It is a daemon thread, it removes the unused object from the memory(heap memory)
+    3. Main Thread       - It is user thread, it is only used to execute the main thread.
+
+    Note - Thread Scheduler and Garbage Collector known as Daemon Thread and Main Thread is user Thread.
+
+    We can define user thread by executing the Therad class and overriding the run() method or by implementation the Runnable interface
+    and  overriding the run() method.
+
+- Can we thread twice ? - No, after starting a thread  it can never be started again. If you does so an IllegalThreadException is thrown.
+
+    class MyThread extends Thread
+    {
+        // Overriding run() for starting he user thread
+        public void run()
+        {
+            for(int i=0; i<=10;i++)
+            {
+                System.out.println(i);
+            }
+        }
+    }
+
+
+    public class MultithreadingWithThreadClass
+    {
+         public static void main(String args[])
+         {
+             MyThread th = new MyThread();
+                th.start();
+                th.start(); // There is a problem
+         }
+    }
+
+- How to perform single task by multiple threads. ?
+   If you have to perform single task by many threads, have only run() method.
+
+   // Program of performing single task by multiple threads.
+      public class MultithreadingWithThreadClass
+          {
+               public static void main(String args[])
+               {
+                   MyThread th1 = new MyThread();
+                      th1.start();
+                   MyThread th2 = new MyThread();
+                      th2.start();
+                   MyThread th3 = new MyThread();
+                      th3.start();
+               }
+          }
+
+
+- How to perform multiple task by multiple threads. ?
+    If you have to perform multiple task by multiple threads, have multiple run() method.
+
+      class Thread1 extends Thread
+         {
+             public void run()
+             {
+                 for(int i=0; i<=10;i++)
+                 {
+                     System.out.println(i);
+                 }
+             }
+         }
+       class Thread2 extends Thread
+               {
+                   public void run()
+                   {
+                       for(int i=0; i<=10;i++)
+                       {
+                           System.out.println(i);
+                       }
+                   }
+               }
+
+        public class MultithreadingWithThreadClass
+                 {
+                      public static void main(String args[])
+                      {
+                          Thread1 th1 = new Thread1();
+                             th1.start();
+                          Thread2 th2 = new Thread2();
+                             th2.start();
+                      }
+                 }
+
+- What is join() method => join() methods ensure to current thread task to finish before start new.
+                           join() method waits for current thread to die.
+         The join() method in Java Thread class is used to make one thread wait until another thread finishes its execution.
+          class MyThread extends Thread {
+              public void run() {
+                  for (int i = 1; i <= 5; i++) {
+                      System.out.println("Child Thread : " + i);
+                  }
+              }
+          }
+
+          public class Main {
+              public static void main(String[] args) throws Exception {
+
+                  MyThread t1 = new MyThread();
+
+                  t1.start();
+
+                  t1.join();   // Main thread waits here
+
+                  System.out.println("Main Thread Finished");
+              }
+          }
+
+- Methods for Daemon thread ?
+  public void setDaemon(boolean status) => Used to mark the current thread as daemon thread.
+
+  public boolean isDaemon() => used to check current thread is daemon or not.
+
+    public class MyThread
+    {
+         public void run()
+         {
+            Thread t = Thread.currentThread();
+            System.out.println("Thread Name => " + t.getName());
+            System.out.println("Thread Priority => " + t.getPriority());
+            System.out.println("Is Thread Daemon => " + t.isDaemon());
+         }
+
+         public static void main(String args[])
+         {
+           MyThread t1 = new MyThread();
+           MyThread t2 = new MyThread();
+
+            t1.setName("Child 1");
+            t2.setName("Child 2");
+            t1.setDaemon(true);
+            t1.start();
+            t2.start();
+        }
+    }
+
+
+- Garbage Collection
+    Garbage is the thing that is not in used. It means garbage is unreferenced objects(unused objects).
+    Garbage java.collection is a process of reclining the runtime unused memory automatically.
+    The memory that reserved in heap by unused object that is available for garbage java.collection.
+    In Java, now garbage java.collection is automatic, there is no delete and free memory concept in java because it is automatic.
+
+  How can an object be unreferenced(unused object) :
+   1. By nulling a referance
+       Test obj = new Test();
+            obj = null;
+
+   2. By assigning a refernace to another
+       Test obj1 = new Test();
+       Test obj2 = new Test();
+          obj1 = obj2 (Here first object refer by obj1 is available for garbage java.collection)
+
+   3. By anonymous object
+        new Test();
+
+
+- How would you ensure that unused object is released from the memory.
+     With the help of finalize() method. It belongs to Object class, It invokes each time before the object is garbage collected.
+     this method is used to perform. the cleanup processing.
+     Syntax :   protected void finalize()
+
+   gc() method => It is used to request to invoke the garbage collector to perform cleanup the operation.
+   This method available in two classes :
+     1. System
+     2. Runtime
+     Syntax : public static void gc();
+
+     Garbage java.collection is performed by a daemon thread called garbage collector.
+
+    // Neither Finalization not garbage java.collection is granted because it is handled by JVM.
+     class Simple
+     {
+        protected void finalize()
+        {
+          System.out.println("Object is garbage collected");
+        }
+
+        public static void main(String args[])
+        {
+          Simple s1 = new Simple();
+          Simple s2 = new Simple();
+            s1 = null;
+            s2 = null;
+            for( int i=1;i <=10. i++)
+            {
+             System.gc();
+            }
+
+        }
+     }
+
+- Synchronization : Synchronization in Java is a mechanism used to control multiple threads accessing shared resources simultaneously,
+  ensuring that only one thread can access the critical section at a time.
+
+  Its main purpose is to prevent data inconsistency and race conditions in multithreaded applications.
+
+  Why Synchronization is Needed?
+             -   Suppose two threads are updating the same bank account balance.
+                 Without synchronization:
+
+                    Initial Balance = 1000
+
+                    Thread-1 withdraws 500
+                    Thread-2 withdraws 700
+
+                    Expected Result = -200 (or insufficient balance)
+
+                    Actual Result may become inconsistent.
+
+
+            -   How Synchronization Works
+
+                    Java uses a monitor lock (intrinsic lock).
+
+                    When a thread enters a synchronized block:
+
+                    It acquires the object's lock.
+                    Other threads wait.
+                    After execution, the lock is released.
+
+                    Thread-1 → acquires lock → executes
+                    Thread-2 → waiting
+                    Thread-3 → waiting
+
+- Types of Synchronization :
+    1. Synchronized Method   => Entire method becomes critical section.
+         class Test
+          {
+           synchronized void display() {
+                 System.out.println(Thread.currentThread().getName());
+             }
+         }
+
+    2. Synchronized Block   => Preferred because only necessary code is synchronized.
+
+            void display() {
+
+                synchronized(this) {
+                    // critical code
+                }
+            }
+
+    3. Static Synchronization
+
+         class Test
+          {
+             static synchronized void show()
+              {
+
+              }
+         }
+
+  What is Race Condition :
+    A Race Condition occurs when multiple threads access and modify shared data simultaneously,and the final result depends on the order in which the threads execute.
+    => use synchronized method/block to prevent Race Conditions?
+
+- What is Deadlock => A Deadlock in Java occurs when two or more threads are waiting indefinitely for each other to release resources (locks), and none of them can proceed.
+    Example :
+          Thread-1 → Lock A → Waiting for Lock B
+          Thread-2 → Lock B → Waiting for Lock A
+
+          Result: Deadlock
+
+    Detect Deadlocks Using JVM Tools : jstack <PID>
+
+    There are several ways to prevent or resolve deadlocks in Java :-
+
+     1. Acquire Locks in a Fixed Order (Most Common Solution) :  Always acquire locks in the same sequence.
+
+         Wrong
+           Thread1:
+           Lock A → Lock B
+
+           Thread2:
+           Lock B → Lock A
+
+         Correct
+           Thread1:
+           Lock A → Lock B
+
+           Thread2:
+           Lock A → Lock B
+
+           synchronized(lock1) {
+               synchronized(lock2) {
+                   // work
+               }
+           }
+
+     2. Use tryLock()
+         Instead of waiting forever, try to acquire the lock.
+
+         Lock lock1 = new ReentrantLock();
+         Lock lock2 = new ReentrantLock();
+
+         if (lock1.tryLock()) {
+             try {
+                 if (lock2.tryLock()) {
+                     try {
+                         // critical section
+                     } finally {
+                         lock2.unlock();
+                     }
+                 }
+             } finally {
+                 lock1.unlock();
+             }
+         }
+
+         // If the second lock is unavailable, the thread can retry later.
+
+-  Race Condition vs Deadlock
+        | Race Condition                      | Deadlock                            |
+        | ----------------------------------- | ----------------------------------- |
+        | Incorrect data/results              | Threads become permanently blocked  |
+        | Caused by concurrent access         | Caused by improper lock acquisition |
+        | Program continues with wrong output | Program stops progressing           |
+        | Solved using synchronization        | Solved by proper lock ordering      |
+
+- What is Inter Thread Communication : Inter thread communication  is all about making synchronized thread communicate with each-other.
+   Java provides three methods from the Object class for inter-thread communication:
+         1.  wait()
+                It tells calling thread to giveup lock(monitor) and goto pause until some other thread enters the same lock and all notify()
+                public final void  wait() throws InterruptedException
+                public final void  wait(Long timeout) throws InterruptedException
+
+            Important:
+                    Must be called inside a synchronized block.
+                    Releases the monitor lock.
+
+         2.  notify()
+               Wakes up one waiting thread for same object called by wait() method.
+                public final void  notify()
+
+         3.  notifyAll()
+               Wakes up all waiting threads.
+              public final void  notifyAll()
+
+
+- Thread Life Cycle =>
+    The Thread Life Cycle in Java represents the various states through which a thread passes from its creation until termination.
+
+             NEW
+              |
+              | start()
+              v
+             RUNNABLE
+              |
+              | CPU Scheduler
+              v
+             RUNNING
+              | \
+              |  \
+              |   \----> BLOCKED
+              |   \----> WAITING
+              |   \----> TIMED_WAITING
+              |
+              | (lock acquired / notify / timeout)
+              v
+             RUNNABLE
+              |
+              | run() finished
+              v
+             TERMINATED
+
+    State Transition Table :
+      +----------------+--------------------------------------+
+      | State          | How it enters                        |
+      +----------------+--------------------------------------+
+      | NEW            | Thread object created               |
+      | RUNNABLE       | start() called                      |
+      | RUNNING        | CPU scheduler selects thread        |
+      | BLOCKED        | Waiting for synchronized lock       |
+      | WAITING        | wait(), join()                      |
+      | TIMED_WAITING  | sleep(), wait(time), join(time)     |
+      | TERMINATED     | run() method completes             |
+      +----------------+--------------------------------------+
+

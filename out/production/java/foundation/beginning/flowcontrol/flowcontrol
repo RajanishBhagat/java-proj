@@ -1,0 +1,86 @@
+Conditional Statements allow the selective execution of the statement on the basis of the condition.
+In Java, Conditional Statements categoried into 2 category :
+ 1. If-else Statement
+ 2. Switch case Statement
+
+ 1.  If-else Statement =>
+     Syntax :
+
+     if( boolean expr )
+     {
+       // statement (&)
+     }
+     else
+     {
+        // statement (&)
+     }
+
+     // Compiler Error
+      if(1)
+          {
+            // statement (&)
+          }
+      else
+          {
+             // statement (&)
+          }
+
+
+
+  2. Switch case Statement
+
+   Java Switch Statement Syntax
+
+   switch (expression) {
+       case value1:
+           // Code to execute
+           break;
+
+       case value2:
+           // Code to execute
+           break;
+
+       case value3:
+           // Code to execute
+           break;
+
+       default:
+           // Code to execute if no case matches
+   }
+
+
+Loop : When we want to repeat a particular task again and again that time we use the loop.
+     1. while loop
+     2. do-while loop
+     3. for loop
+     4. enhance for loop(for each loop)
+
+1. while loop
+    Syntax :
+
+        while( boolean expr )
+        {
+          // statement (&)
+        }
+
+
+        // Compiler Error
+         while(1)
+             {
+               // statement (&)
+             }
+         else
+             {
+                // statement (&)
+             }
+
+2. do-while loop
+
+        do
+         {
+             // statement (&)
+         }
+         while(boolean expr)
+
+     // In the case of do-while loop, we can do a particular task at least once whether condition is false.
+

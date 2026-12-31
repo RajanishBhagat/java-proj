@@ -1,0 +1,53 @@
+### Module 1. HTTP and REST API fundamentals
+
+- What is an API?
+- What is a REST API?
+- REST principles and statelessness
+- Client-server architecture
+- HTTP request and response structure
+- HTTP methods: GET, POST, PUT, PATCH and DELETE
+- HTTP status codes: 2xx, 3xx, 4xx and 5xx
+- Request headers and response headers
+- Path parameters and query parameters
+- Request body and response body
+- JSON and XML
+- JSON objects, arrays, nested objects and data types
+- Authentication versus authorization
+- Cookies, sessions and tokens
+- Idempotency and safe HTTP methods
+- Synchronous versus asynchronous APIs
+
+
+1. What is an API?
+     API stands for Application Programming Interface. It allows two software applications to communicate with each other through a defined set of rules.
+     For example, when a banking application displays your account balance, it sends a request to a banking API. The API processes the request and returns the account details.
+     Example flow:
+     Banking application  => Banking API => Database
+
+     The API mediates communication between the application and backend services.
+
+     Why do we use APIs?
+     - To exchange data between applications.
+     - To access backend functionality.
+     - To integrate different systems.
+     - To automate business operations.
+     - To separate the frontend from backend implementation.
+
+2. What is a REST API?
+     REST stands for Representational State Transfer. It is an architectural style for designing networked applications.
+     REST is an architectural style, not a programming language, framework, or protocol.
+     A REST API exposes resources through URLs and uses HTTP methods to perform operations on those resources. Responses are commonly returned in JSON format.
+     Request :
+      GET /api/users/101
+     Response :
+       {
+         "id": 101,
+         "name": "Raj",
+         "email": "raj@example.com"
+       }
+
+       Here:
+       - /api/users/101 identifies a user resource.
+       - GET requests the resource.
+       - The server returns the user's representation in JSON.
+

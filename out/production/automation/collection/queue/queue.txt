@@ -1,0 +1,39 @@
+- A Queue in Java is an interface that represents a java.collection designed to hold elements before processing.
+   It follows the FIFO (First-In-First-Out) principle, meaning the element added first is removed first.
+
+- Queue Interface Hierarchy
+
+                                     Collection (Interface)
+                                                |
+                                         Queue (Interface)
+                                                |
+                                 --------------------------------
+                                 |                              |
+                          PriorityQueue (Class)            Deque (Interface)
+                                                                 |
+                                                         ----------------------
+                                                         |                    |
+                                                  ArrayDeque (Class)     LinkedList (Class)
+
+- Additional Queue implementations:
+
+                        Collection
+                            |
+                          Queue
+                            |
+                            |------------------------------
+                            |              |               |
+                        LinkedList   PriorityQueue   ArrayDeque
+                        (Class)        (Class)        (Class)
+
+- Difference between Queue Methods:
+
+   | Operation | Throws Exception | Returns Special Value |
+   | --------- | ---------------- | --------------------- |
+   | Insert    | `add()`          | `offer()`             |
+   | Remove    | `remove()`       | `poll()`              |
+   | Retrieve  | `element()`      | `peek()`              |
+
+-
+
+

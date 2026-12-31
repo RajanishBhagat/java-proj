@@ -1,0 +1,42 @@
+Most Important Java 8 Features :
+    1. Lambda Expressions
+    2. Functional Interfaces
+    3. Stream API
+    4. Method References
+    5. Optional Class
+    6. Default & Static Methods
+    7. Parallel Streams
+    8. Date & Time API
+    9. CompletableFuture
+    10. Collectors API
+
+
+Java 8 Features (High Level)
+        Lambda Expressions (->) – Write anonymous functions with less code.
+        Functional Interfaces – Interfaces with a single abstract method.
+        Stream API – Functional processing of collections (filter, map, reduce, etc.).
+        Method References (::) – Shorter syntax for calling existing methods.
+        Default Methods in Interfaces – Allow method implementation inside interfaces.
+        Static Methods in Interfaces – Static utility methods within interfaces.
+
+        Optional Class – Helps avoid NullPointerException.
+        New Date & Time API (java.time) – Improved date and time handling.
+        forEach() Method – Simplified iteration over collections.
+        Parallel Streams – Process data concurrently using multiple threads.
+        CompletableFuture – Better support for asynchronous programming.
+        Collectors API – Collect stream results into List, Set, Map, etc.
+        Base64 API – Encoding and decoding support.
+        Collection API Enhancements – Methods like removeIf(), replaceAll().
+        Map API Enhancements – Methods like computeIfAbsent(), merge(), forEach().
+        Nashorn JavaScript Engine – Execute JavaScript inside Java applications.
+        Type & Repeating Annotations – Enhanced annotation capabilities.
+
+
+Interview Important Java 11 Features
+        var in lambda
+        New String methods (isBlank, lines, repeat, strip)
+        New HTTP Client API
+        Files.readString() and writeString()
+        Running Java file directly (java Test.java)
+        Optional.isEmpty()
+        ZGC and Epsilon GC

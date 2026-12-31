@@ -1,0 +1,140 @@
+- interface is a blueprint of a class like a class is a blueprint of an object.
+- interface is a blueprint of class, and it provides prototype of methods and their implementations is done by third party vendors.
+  because there is a contract with vendor to implement it and use this abstract method.
+- interface are basically used to define the interface with the help of interface keyword.
+- child class has to override the all abstract method of the interface, otherwise it would give the compile time error.
+- interface can contain :
+        public static final variable (means like constant variable)
+        public abstract method
+        public static method
+        public default method
+
+- If a class wants to use the interface for that sake we use the implements' keyword.
+       class extends class
+       class implements interface
+       interface extends interface
+       interface implements class   (Not possible)
+  Note - A class can use the interface but interface can not use the class, because interface is on the top of the hierarchy.
+
+- An abstract class is a class which can contain concrete method + abstract method both or any.
+  Imagine there is class and contains only abstract methods, no concrete methods will became interface.
+
+- Interface contains only abstract method not others. interface is 100% abstract (this is old line, till java 8)
+  but now it can contain abstract methods, default methods, static methods, and constants. It is not 100% abstract anymore.
+
+Q). Why method of interface is public and abstract bydefault.
+A). interface methods are public so that it can be available to third party vendors to provide the implementation.
+   they are abstract because their implementation left for third party vendors.
+
+- Important facts :-
+   1. one class extends/inherit a single class but it can implements multiple interfaces.
+         interface Inter1
+         {}
+         interface Inter2
+         {}
+         class Parent
+         {}
+         class Tester extends Parent implements Inter1, Inter2      // First we do the inheritance and then implementation.
+         {}
+
+   2. One interface can inherit another interface,
+          interface Inter1
+          {}
+          interface Inter2 extends Inter1
+          {}
+          class Tester implements Inter2
+          {}
+
+   3. In java, multiple inheritance is allowed in the case of the interface,
+      it means one interface can inherit more than one interface at a time.
+          interface Inter1
+          {}
+          interface Inter2
+          {}
+          interface Inter3 extends Inter1, Inter2
+          {}
+
+- Different Interface Program
+
+    interface Inter
+    {
+        public static final int fees = 5000;
+        public abstract void disp();
+    }
+    public class Tester implements Inter
+    {
+        public void disp()
+        {
+            System.out.println("No I have the body");
+        }
+
+        public static void main(String args[])
+        {
+            Inter inter = new Tester();
+               inter.disp();
+
+            System.out.println(Inter.fees);
+            System.out.println(Tester.fees);
+        }
+    }
+
+
+- Before Java 8:
+  Interfaces could contain only:
+      public static final variables (constant variable)
+      abstract methods
+
+
+  After Java 8:
+  Interfaces also can contain:
+      public static final variables (constant variable)
+      abstract methods
+      default methods
+      static methods
+
+  interface MyInter
+   {
+       public static final int fees = 5000;
+       public abstract void disp();
+
+       public static void show()   //
+       {
+           System.out.println("static method interface introduced from jdk 1.8");
+       }
+        public default void display()
+           {
+            System.out.println("default method, if something want to add in interface and donot want to disturb to child class to implement this.");
+           }
+   }
+
+- Why static method interface introduced ??
+  define utility methods with implementation, with the help of static method of interface.
+  static methods present in interface, can be only accessible directly by Interface not by their child class(implementation class).
+  if you will not implement this method by child class then no worry, it will not force you and will not give CTE.
+
+
+
+- Default methods of interface.
+   default methods allow adding new functionality to an interface without forcing existing child classes (implementing classes) to provide an implementation.
+   They can be invoked using the implementing class object.
+   means if something want to add in interface and don't want to disturb to child class to implement this.
+   and you can call it by only implementation(child class)'s object, who implements this interface
+   Suppose 100 class implements interface and you want to add something in interface and donot want to disturb all 100 class, you can use default method
+
+
+- Difference between abstract class and interface
+
+    | Feature               | Abstract Class                                          | Interface                                                       |
+    | --------------------- | ------------------------------------------------------- | --------------------------------------------------------------- |
+    | Definition            | A class that can have abstract and non-abstract methods | A contract that defines behavior which classes must implement   |
+    | Keyword               | `abstract class`                                        | `interface`                                                     |
+    | Methods               | Can have abstract + concrete methods                    | Can have abstract, default, and static methods                  |
+    | Method Implementation | Can provide full implementation                         | Mostly defines behavior; default/static can have implementation |
+    | Variables             | Can have instance variables                             | Variables are by default `public static final` (constants)      |
+    | Constructor           | ✅ Can have constructor                                  | ❌ Cannot have constructor                                       |
+    | Object Creation       | ❌ Cannot create object directly                         | ❌ Cannot create object directly                                 |
+    | Inheritance           | Class can extend only one abstract class                | Class can implement multiple interfaces                         |
+    | Access Modifiers      | Methods/variables can use any access modifier           | Interface methods are public by default                         |
+    | State                 | Can maintain object state                               | Cannot maintain instance state                                  |
+    | Use Case              | When classes share common behavior                      | When unrelated classes need common capability                   |
+
